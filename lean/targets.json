@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-183945-67D7-Compositions-with-nonnegative-or-negative-reverse-alternating-s",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For compositions $(c_1,\\dots,c_k)$ of $m$ (positive integer parts, order matters) with reverse-alternating sum $\\sum_{i=1}^k(-1)^{k-i}c_i$, let $H(m)$, $J(m)$ count those with sum $\\ge0$, resp. $<0$. Then $H(0)=1$, $J(0)=0$, and for $m\\ge1$: $H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$ and $J(m)=2^{m-1}-H(m)$. For $r\\ge1$: $H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$ and $J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$.",
+          "title": "Compositions with nonnegative or negative reverse-alternating sum",
+          "value": "OEIS entries A344607 and A344611 say the partition counts 'appear to be' related to ordered interpretations; this makes the composition counts precise and fixes shifts in A344608, A116406 and A114121.\n\nA bivariate generating function $\\frac{1+f(xz)}{1-f(xz)f(x/z)}=\\frac{1-x/z}{1-x(z+z^{-1})}$ with $f(t)=t/(1-t)$ tracks $R$; extracting coefficients and using binomial symmetry gives the formulas, which identify $H$ and $J$ with A116406, A294175, A114121 and A008549."
+        },
+        "zh": {
+          "statement": "对 $m$ 的合成 $(c_1,\\dots,c_k)$(部分为正整数,有序),其逆交错和为 $\\sum_{i=1}^k(-1)^{k-i}c_i$,记 $H(m)$、$J(m)$ 分别为逆交错和 $\\ge0$、$<0$ 的合成个数。则 $H(0)=1$,$J(0)=0$,且 $m\\ge1$ 时:$H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$,$J(m)=2^{m-1}-H(m)$。对 $r\\ge1$:$H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$,$J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$。",
+          "title": "逆交错和非负或为负的合成",
+          "value": "OEIS 条目 A344607 与 A344611 称分拆计数“似乎”与有序解释相关;本结果使合成计数精确,并修正 A344608、A116406、A114121 中的位移。\n\n二元生成函数 $\\frac{1+f(xz)}{1-f(xz)f(x/z)}=\\frac{1-x/z}{1-x(z+z^{-1})}$($f(t)=t/(1-t)$)记录 $R$;提取系数并利用二项式对称性即得公式,从而把 $H$、$J$ 与 A116406、A294175、A114121、A008549 对应起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 291–300, 320–321",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang; the OEIS formulas used to identify the sequences are by P. Barry (2007, 2009) and R. Israel (2018).",
+        "revision": "7a20f83f566d517a6fbfbfa435063bc84a5ed81e",
+        "sha256": "64223d850cb622689cd38fa5d66e4636d06883b339b49cac5ab56792b3bbdb4c"
+      },
+      "state": "preparing",
+      "target_digest": "8e9232e7f8a9bd8e651593ff52bcd7ab67bf22c9a6a6e37892c81fa8978d8bfa"
+    }
+  }
 }
