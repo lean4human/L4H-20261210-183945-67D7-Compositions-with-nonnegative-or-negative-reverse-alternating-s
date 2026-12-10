@@ -24,6 +24,30 @@
           "value": "OEIS 条目 A344607 与 A344611 称分拆计数“似乎”与有序解释相关;本结果使合成计数精确,并修正 A344608、A116406、A114121 中的位移。\n\n二元生成函数 $\\frac{1+f(xz)}{1-f(xz)f(x/z)}=\\frac{1-x/z}{1-x(z+z^{-1})}$($f(t)=t/(1-t)$)记录 $R$;提取系数并利用二项式对称性即得公式,从而把 $H$、$J$ 与 A116406、A294175、A114121、A008549 对应起来。"
         }
       },
+      "review": {
+        "boundary_cases": "$m=0$: only the empty composition, sum $0$, so $H(0)=1$, $J(0)=0$.",
+        "correspondence": {
+          "conclusion": "$H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$ and $J(m)=2^{m-1}-H(m)$ for $m\\ge1$; $H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$ and $J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$ for $r\\ge1$. The OEIS identifications (A116406, A294175, A114121, A008549) follow from these via formulas cited from those entries.",
+          "correspondence": "H and J are counted over Mathlib `Composition m`, using revAltSum of the blocks in order, which matches the source's definition. The boundary values H(0)=1 and J(0)=0, the m ≥ 1 binomial sum over j ≤ ⌊m/2⌋ of C(m-1,j), and J in ℤ (avoiding truncated subtraction) all match the source. Spot checks: H(2)=2, H(3)=3, H(4)=7, and J(2)=0=1-C(1,0).",
+          "definitions": "A composition of $m$ is a finite sequence $(c_1,\\dots,c_k)$ of positive integers summing to $m$; its reverse-alternating sum is $\\sum_{i=1}^k(-1)^{k-i}c_i$. $H(m)$, $J(m)$: numbers of compositions of $m$ with this sum $\\ge0$, resp. $<0$.",
+          "hypotheses": "$m\\ge1$ (resp. $r\\ge1$) for the formulas.",
+          "reviewer": "site-review-N5Pym_hlHV6bOGJ4kNi3AusiBNDcORMVhdfnDk2g0iI",
+          "scope": "Original curated target direct-03ddecdac42a05210abe75be / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "For compositions $(c_1,\\dots,c_k)$ of $m$ (positive integer parts, order matters) with reverse-alternating sum $\\sum_{i=1}^k(-1)^{k-i}c_i$, let $H(m)$, $J(m)$ count those with sum $\\ge0$, resp. $<0$. Then $H(0)=1$, $J(0)=0$, and for $m\\ge1$: $H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$ and $J(m)=2^{m-1}-H(m)$. For $r\\ge1$: $H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$ and $J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$."
+        },
+        "dependencies": "Bivariate generating function $\\frac{1+f(xz)}{1-f(xz)f(x/z)}=\\frac{1-x/z}{1-x(z+z^{-1})}$, $f(t)=t/(1-t)$; binomial symmetry.",
+        "domains": "$m,r\\in\\mathbb N$.",
+        "evidence": {
+          "audit_sha256": "69bf96c6aa0e866b40b6efe036d62718fe1534f4532306fe75a597b6ad339b6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ad1377c40c47019602d8d8a2411dab2165cb259e384b8241fb3818e8644d463e"
+        },
+        "nonvacuity": "Source: $H(4)=7$; $J(4)=1$.",
+        "preparer": "site-publication-7a20f83f566d517a6fbfbfa435063bc84a5ed81e",
+        "reviewer": "site-review-N5Pym_hlHV6bOGJ4kNi3AusiBNDcORMVhdfnDk2g0iI",
+        "source_sha256": "64223d850cb622689cd38fa5d66e4636d06883b339b49cac5ab56792b3bbdb4c",
+        "target_digest": "8e9232e7f8a9bd8e651593ff52bcd7ab67bf22c9a6a6e37892c81fa8978d8bfa"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "7a20f83f566d517a6fbfbfa435063bc84a5ed81e",
         "sha256": "64223d850cb622689cd38fa5d66e4636d06883b339b49cac5ab56792b3bbdb4c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e9232e7f8a9bd8e651593ff52bcd7ab67bf22c9a6a6e37892c81fa8978d8bfa"
     }
   }
