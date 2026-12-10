@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For compositions $(c_1,\\dots,c_k)$ of $m$ (positive integer parts, order matters) with reverse-alternating sum $\\sum_{i=1}^k(-1)^{k-i}c_i$, let $H(m)$, $J(m)$ count those with sum $\\ge0$, resp. $<0$. Then $H(0)=1$, $J(0)=0$, and for $m\\ge1$: $H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$ and $J(m)=2^{m-1}-H(m)$. For $r\\ge1$: $H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$ and $J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Section 1: reverse-alternating sum R = sum_{i=1}^k (-1)^(k-i) c_i of a finite\n-- sequence (empty sum 0); the 0-based index i corresponds to i+1, so the exponent\n-- k-(i+1) is k-1-i.\ndef revAltSum (l : List ℕ) : ℤ :=\n  ∑ i : Fin l.length, (-1 : ℤ) ^ (l.length - 1 - (i : ℕ)) * (l.get i : ℤ)\n\n-- Corollary 8: H(m), compositions (c_1, ..., c_k) of m with reverse-alternating sum\n-- nonnegative.\ndef H (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun c : Composition m => 0 ≤ revAltSum c.blocks)).card\n\n-- Corollary 8: J(m), compositions of m with reverse-alternating sum negative.\ndef J (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun c : Composition m => revAltSum c.blocks < 0)).card\n\ndef wishpool_target_prop : Prop :=\n  H 0 = 1 ∧ J 0 = 0 ∧\n  (∀ m : ℕ, 1 ≤ m →\n    H m = ∑ j ∈ Finset.range (m / 2 + 1), Nat.choose (m - 1) j ∧\n    (J m : ℤ) = 2 ^ (m - 1) - (H m : ℤ)) ∧\n  -- the explicit even-index forms used for the A114121 and A008549 identifications\n  (∀ r : ℕ, 1 ≤ r →\n    2 * (H (2 * r) : ℤ) = 2 * 4 ^ (r - 1) + (Nat.choose (2 * r) r : ℤ) ∧\n    (J (2 * r) : ℤ) = 4 ^ (r - 1) - (Nat.choose (2 * r - 1) (r - 1) : ℤ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7a20f83f566d517a6fbfbfa435063bc84a5ed81e",
+  "reading": {
+    "en": {
+      "contribution": "A bivariate generating function $\\frac{1+f(xz)}{1-f(xz)f(x/z)}=\\frac{1-x/z}{1-x(z+z^{-1})}$ with $f(t)=t/(1-t)$ tracks $R$; extracting coefficients and using binomial symmetry gives the formulas, which identify $H$ and $J$ with A116406, A294175, A114121 and A008549.",
+      "credit": "Haobo Ma and Wenlin Zhang; the OEIS formulas used to identify the sequences are by P. Barry (2007, 2009) and R. Israel (2018).",
+      "motivation": "OEIS entries A344607 and A344611 say the partition counts 'appear to be' related to ordered interpretations; this makes the composition counts precise and fixes shifts in A344608, A116406 and A114121.",
+      "statement": "For compositions $(c_1,\\dots,c_k)$ of $m$ (positive integer parts, order matters) with reverse-alternating sum $\\sum_{i=1}^k(-1)^{k-i}c_i$, let $H(m)$, $J(m)$ count those with sum $\\ge0$, resp. $<0$. Then $H(0)=1$, $J(0)=0$, and for $m\\ge1$: $H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$ and $J(m)=2^{m-1}-H(m)$. For $r\\ge1$: $H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$ and $J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$.",
+      "title": "Compositions with nonnegative or negative reverse-alternating sum"
+    },
+    "zh": {
+      "contribution": "二元生成函数 $\\frac{1+f(xz)}{1-f(xz)f(x/z)}=\\frac{1-x/z}{1-x(z+z^{-1})}$($f(t)=t/(1-t)$)记录 $R$;提取系数并利用二项式对称性即得公式,从而把 $H$、$J$ 与 A116406、A294175、A114121、A008549 对应起来。",
+      "credit": "Haobo Ma 与 Wenlin Zhang;用于识别序列的 OEIS 公式出自 P. Barry(2007、2009)与 R. Israel(2018)。",
+      "motivation": "OEIS 条目 A344607 与 A344611 称分拆计数“似乎”与有序解释相关;本结果使合成计数精确,并修正 A344608、A116406、A114121 中的位移。",
+      "statement": "对 $m$ 的合成 $(c_1,\\dots,c_k)$(部分为正整数,有序),其逆交错和为 $\\sum_{i=1}^k(-1)^{k-i}c_i$,记 $H(m)$、$J(m)$ 分别为逆交错和 $\\ge0$、$<0$ 的合成个数。则 $H(0)=1$,$J(0)=0$,且 $m\\ge1$ 时:$H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$,$J(m)=2^{m-1}-H(m)$。对 $r\\ge1$:$H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$,$J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$。",
+      "title": "逆交错和非负或为负的合成"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-183945-67D7-Compositions-with-nonnegative-or-negative-reverse-alternating-s",
+  "review_scope": {
+    "boundary_cases": "$m=0$: only the empty composition, sum $0$, so $H(0)=1$, $J(0)=0$.",
+    "correspondence": {
+      "conclusion": "$H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$ and $J(m)=2^{m-1}-H(m)$ for $m\\ge1$; $H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$ and $J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$ for $r\\ge1$. The OEIS identifications (A116406, A294175, A114121, A008549) follow from these via formulas cited from those entries.",
+      "correspondence": "H and J are counted over Mathlib `Composition m`, using revAltSum of the blocks in order, which matches the source's definition. The boundary values H(0)=1 and J(0)=0, the m ≥ 1 binomial sum over j ≤ ⌊m/2⌋ of C(m-1,j), and J in ℤ (avoiding truncated subtraction) all match the source. Spot checks: H(2)=2, H(3)=3, H(4)=7, and J(2)=0=1-C(1,0).",
+      "definitions": "A composition of $m$ is a finite sequence $(c_1,\\dots,c_k)$ of positive integers summing to $m$; its reverse-alternating sum is $\\sum_{i=1}^k(-1)^{k-i}c_i$. $H(m)$, $J(m)$: numbers of compositions of $m$ with this sum $\\ge0$, resp. $<0$.",
+      "hypotheses": "$m\\ge1$ (resp. $r\\ge1$) for the formulas.",
+      "reviewer": "site-review-N5Pym_hlHV6bOGJ4kNi3AusiBNDcORMVhdfnDk2g0iI",
+      "scope": "Original curated target direct-03ddecdac42a05210abe75be / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For compositions $(c_1,\\dots,c_k)$ of $m$ (positive integer parts, order matters) with reverse-alternating sum $\\sum_{i=1}^k(-1)^{k-i}c_i$, let $H(m)$, $J(m)$ count those with sum $\\ge0$, resp. $<0$. Then $H(0)=1$, $J(0)=0$, and for $m\\ge1$: $H(m)=\\sum_{j=0}^{\\lfloor m/2\\rfloor}\\binom{m-1}{j}$ and $J(m)=2^{m-1}-H(m)$. For $r\\ge1$: $H(2r)=4^{r-1}+\\tfrac12\\binom{2r}{r}$ and $J(2r)=4^{r-1}-\\binom{2r-1}{r-1}$."
+    },
+    "dependencies": "Bivariate generating function $\\frac{1+f(xz)}{1-f(xz)f(x/z)}=\\frac{1-x/z}{1-x(z+z^{-1})}$, $f(t)=t/(1-t)$; binomial symmetry.",
+    "domains": "$m,r\\in\\mathbb N$.",
+    "nonvacuity": "Source: $H(4)=7$; $J(4)=1$.",
+    "preparer": "site-publication-7a20f83f566d517a6fbfbfa435063bc84a5ed81e",
+    "reviewer": "site-review-N5Pym_hlHV6bOGJ4kNi3AusiBNDcORMVhdfnDk2g0iI",
+    "source_sha256": "64223d850cb622689cd38fa5d66e4636d06883b339b49cac5ab56792b3bbdb4c",
+    "target_digest": "8e9232e7f8a9bd8e651593ff52bcd7ab67bf22c9a6a6e37892c81fa8978d8bfa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 291–300, 320–321",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang; the OEIS formulas used to identify the sequences are by P. Barry (2007, 2009) and R. Israel (2018).",
+    "revision": "7a20f83f566d517a6fbfbfa435063bc84a5ed81e",
+    "sha256": "64223d850cb622689cd38fa5d66e4636d06883b339b49cac5ab56792b3bbdb4c"
+  },
+  "source_digest": "64223d850cb622689cd38fa5d66e4636d06883b339b49cac5ab56792b3bbdb4c",
+  "sources": {
+    "README.md": {
+      "sha256": "64223d850cb622689cd38fa5d66e4636d06883b339b49cac5ab56792b3bbdb4c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Section 1: reverse-alternating sum R = sum_{i=1}^k (-1)^(k-i) c_i of a finite\n-- sequence (empty sum 0); the 0-based index i corresponds to i+1, so the exponent\n-- k-(i+1) is k-1-i.\ndef revAltSum (l : List ℕ) : ℤ :=\n  ∑ i : Fin l.length, (-1 : ℤ) ^ (l.length - 1 - (i : ℕ)) * (l.get i : ℤ)\n\n-- Corollary 8: H(m), compositions (c_1, ..., c_k) of m with reverse-alternating sum\n-- nonnegative.\ndef H (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun c : Composition m => 0 ≤ revAltSum c.blocks)).card\n\n-- Corollary 8: J(m), compositions of m with reverse-alternating sum negative.\ndef J (m : ℕ) : ℕ :=\n  (Finset.univ.filter (fun c : Composition m => revAltSum c.blocks < 0)).card\n\ndef wishpool_target_prop : Prop :=\n  H 0 = 1 ∧ J 0 = 0 ∧\n  (∀ m : ℕ, 1 ≤ m →\n    H m = ∑ j ∈ Finset.range (m / 2 + 1), Nat.choose (m - 1) j ∧\n    (J m : ℤ) = 2 ^ (m - 1) - (H m : ℤ)) ∧\n  -- the explicit even-index forms used for the A114121 and A008549 identifications\n  (∀ r : ℕ, 1 ≤ r →\n    2 * (H (2 * r) : ℤ) = 2 * 4 ^ (r - 1) + (Nat.choose (2 * r) r : ℤ) ∧\n    (J (2 * r) : ℤ) = 4 ^ (r - 1) - (Nat.choose (2 * r - 1) (r - 1) : ℤ))\n",
+    "state": "preparing",
+    "target_digest": "8e9232e7f8a9bd8e651593ff52bcd7ab67bf22c9a6a6e37892c81fa8978d8bfa"
+  },
+  "target_id": "proposition"
+}
